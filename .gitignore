@@ -5,12 +5,9 @@ node_modules/
 __pycache__/
 *.pyc
 venv/
+.venv/
 
-scraper/*.py
-scraper/*.log
-scraper/venv/
-scraper/__pycache__/
-scraper/experts_data.json
+/scraper/
 
 client/src/components/AnimatedMascot.jsx
 client/src/components/AnimatedMascot.css

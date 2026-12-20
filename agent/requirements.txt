@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pymongo[srv]
+requests
+python-dotenv
+langgraph>=0.4
+langchain-core
+langchain-openai

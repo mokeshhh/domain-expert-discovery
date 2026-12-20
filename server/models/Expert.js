@@ -17,7 +17,16 @@ const ExpertSchema = new mongoose.Schema({
   profile_url: { type: String },
 
   // New LinkedIn field
-  linkedin_url: { type: String }
+  linkedin_url: { type: String },
+  has_linkedin: { type: Boolean, default: false },
+
+  // Scraper extras
+  score: { type: Number },
+  scraped_at: { type: Date },
+
+  // Session-private live-scrape results
+  isTemporary: { type: Boolean, default: false },
+  sessionId: { type: String, default: null }
 });
 
 const Expert = mongoose.model('Expert', ExpertSchema);

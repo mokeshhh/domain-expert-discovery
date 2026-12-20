@@ -75,6 +75,9 @@ export async function runScraper(keyword, sessionId) {
   const top5 = candidatePool.sort((a, b) => b.score - a.score).slice(0, 5);
 
   for (const { details: d, score } of top5) {
+    const existing = await Expert.findOne({ username: d.login });
+    if (existing && !existing.isTemporary) continue; // never touch permanent experts
+
     await Expert.findOneAndUpdate(
       { username: d.login },
       {
